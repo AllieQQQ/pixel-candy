@@ -6,7 +6,36 @@ Fifty-two hand-made pixel sweets drift slowly down both sides of the window: cak
 
 ![Pixel Candy in light and dark mode](docs/preview.png)
 
-## Install
+## Ask Claude to install it
+
+Send this page's link to Claude Code and ask it to install the theme. Claude installs an editable copy, so later you can ask it to change colors or sweets.
+
+### For Claude: install steps
+
+Install it as a folder in the user's skills directory, not from the marketplace. That copy loads in every new session, and the user can later ask you to edit it.
+
+1. Check that `~/.claude/skills/pixel-candy` does not exist yet. If it does, ask the user before replacing it.
+2. Clone the repository there:
+
+   ```bash
+   git clone https://github.com/AllieQQQ/pixel-candy.git ~/.claude/skills/pixel-candy
+   ```
+
+   Without git, download `https://github.com/AllieQQQ/pixel-candy/archive/refs/heads/main.zip` and unzip its contents into that folder.
+3. Check it: `claude plugin validate ~/.claude/skills/pixel-candy`. Warnings about a missing icon or marketplace description are expected and harmless.
+4. If `claude plugin list` shows `pixel-candy@pixel-candy` from an earlier marketplace install, run `claude plugin disable pixel-candy@pixel-candy` so only one copy runs.
+5. Tell the user to open a new session to see the theme. It shows only in the desktop app; the terminal ignores it.
+
+### For Claude: when the user asks for changes
+
+Edit the files in `~/.claude/skills/pixel-candy`. The file map is under [Change it](#change-it).
+
+- After changing `scripts/sprites.mjs` or `scripts/build-scene.mjs`, rebuild with `node scripts/build-scene.mjs hooks` from that folder. It writes `hooks/scene.js`; never edit that file by hand. The scene must stay under 131072 characters, and the build stops if it doesn't.
+- Run `claude plugin validate .` and `claude plugin test .` from the folder. Update `tests/look.test.tsx` if you change a color it checks.
+- Tell the user to open a new session to see the change.
+- The copy belongs to the user. Don't push it to `AllieQQQ/pixel-candy`. `git pull` gets updates, but it may conflict with local edits, so ask the user before pulling.
+
+## Install from the marketplace
 
 At the prompt of a terminal session:
 
