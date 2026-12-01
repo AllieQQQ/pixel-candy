@@ -16,7 +16,7 @@ test('session start sets the purple and pink look with the falling sweets', asyn
   const look = looks[0]!
   expect(look.backdrop).toEqual({ scene: 'pixel-candy-falling', glass: { blur: 6, opacity: 0.6 } })
   expect(look.colors?.label).toBe('Pixel Candy')
-  expect(look.colors?.inputs.light?.['bg-user-message']).toBe('#ffd9ee')
+  expect(look.colors?.inputs.light?.['bg-user-message']).toBe('#f9c3d5')
   expect(look.colors?.inputs.dark?.['bg-user-message']).toBe('#4a2148')
   expect(look.style?.UserMessage).toBeDefined()
 })
