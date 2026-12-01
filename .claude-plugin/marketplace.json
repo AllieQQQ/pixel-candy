@@ -1,0 +1,5 @@
+{
+  "name": "pixel-candy",
+  "owner": { "name": "AllieQQQ" },
+  "plugins": [{ "name": "pixel-candy", "source": "./", "description": "A soft purple and pink look with pixel candies and cakes drifting down both sides of the desktop window." }]
+}

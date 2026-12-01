@@ -1,0 +1,9 @@
+{
+  "name": "pixel-candy",
+  "version": "0.2.0",
+  "description": "A soft purple and pink look with pixel candies and cakes drifting down both sides of the desktop window.",
+  "author": { "name": "AllieQQQ", "url": "https://github.com/AllieQQQ" },
+  "repository": "https://github.com/AllieQQQ/pixel-candy",
+  "license": "MIT",
+  "keywords": ["theme", "desktop", "pixel-art", "backdrop"]
+}
